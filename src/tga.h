@@ -1,6 +1,8 @@
 #ifndef TGA_HPP
 #define TGA_HPP
 
+#include "render_math.h"
+
 #include <cstdint>
 #include <vector>
 

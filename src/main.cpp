@@ -1,4 +1,7 @@
+#include "obj.h"
 #include "tga.h"
+
+#include <iostream>
 
 
 constexpr TGAColor white { 255, 255, 255 };
@@ -8,19 +11,19 @@ constexpr TGAColor green { 0, 255, 0 };
 constexpr TGAColor yellow { 255, 255, 0 };
 
 int main()
-{   
-    Point a{ 7, 3 };
-    // Point b{ 12, 37 };
-    Point b{ 62, 3 };
-    Point c{ 62, 53 };
-    TGAImage image{ 64, 64 };
+{
+    Model model { "test.obj" };
 
-    image.set(a, white);
-    image.set(b, blue);
-    image.set(c, red);
-    image.line(a, b, blue);
-    image.line(c, b, green);
-    image.line(c, a, yellow);
-    image.line(a, c, red);
+    TGAImage image{ 1080, 1080 };
+    const std::vector<Vec3> vertices{model.getVertices()};
+    const std::vector<int> faces{model.getFaces()};
+
+    for (int i{}; i < faces.size(); i += 3)
+    {
+        Vec3 v1{vertices[faces[i]]};
+        Vec3 v2{vertices[faces[i+1]]};
+        Vec3 v3{vertices[faces[i+2]]};
+    }
+
     image.writeTgaFile();
 }
