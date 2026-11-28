@@ -61,7 +61,7 @@ void Model::parse()
         }
         else
         {
-            throw std::runtime_error("Error parsing OBJ file: unrecognized token");
+            // throw std::runtime_error("Error parsing OBJ file: unrecognized token");
         }
     }
 }

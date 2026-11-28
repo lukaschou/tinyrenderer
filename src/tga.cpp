@@ -5,6 +5,11 @@
 #include <iostream>
 #include "tga.h"
 
+void print(Point p)
+{
+    std::cout << "x: " << p.x << ", y: " << p.y << '\n';
+}
+
 TGAImage::TGAImage(std::uint16_t width, std::uint16_t height)
     : m_width { width }, m_height { height }, m_framebuffer (width * height * 3)
 {
@@ -41,6 +46,13 @@ void TGAImage::line(Point p1, Point p2, TGAColor color)
     }
 }
 
+void TGAImage::triangle(Point p1, Point p2, Point p3, TGAColor color)
+{
+    line(p1, p2, color);
+    line(p2, p3, color);
+    line(p3, p1, color);
+}
+
 void TGAImage::writeTgaFile()
 {
     std::ofstream outf{ "framebuffer.tga", std::ios::binary };
@@ -57,7 +69,7 @@ void TGAImage::writeTgaFile()
     header[14] = m_height & 0x00FF; // Image height (two bytes)
     header[15] = (m_height & 0xFF00) >> 8;
     header[16] = 24; // 24 bits per pixel
-                     
+
     outf.write(reinterpret_cast<char*>(header.data()), sizeof(header));
     outf.write(
             reinterpret_cast<const char*>(m_framebuffer.data()),
